@@ -77,15 +77,6 @@ apk --root /distro add dnsmasq
 mkdir -p /distro/var/lib/misc
 chroot /distro /sbin/rc-update add dnsmasq default
 
-# Install cri-dockerd
-mkdir /cri-dockerd
-tar -xvf /cri-dockerd.tgz -C /cri-dockerd
-mv /cri-dockerd/cri-dockerd/cri-dockerd /distro/usr/local/bin/
-# Copy the LICENSE file for cri-dockerd
-mkdir -p /distro/usr/share/doc/cri-dockerd/
-cp /cri-dockerd.LICENSE /distro/usr/share/doc/cri-dockerd/LICENSE
-rm -rf /cri-dockerd
-
 # Add Moby components
 apk --root /distro add docker-engine docker-cli docker-cli-buildx
 apk --root /distro add cni-plugins
